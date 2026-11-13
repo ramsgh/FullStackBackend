@@ -10,7 +10,7 @@ const User = require('./models/User');
 const app = express();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_123';
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dev_dashboard';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://nrams2020_db_user:7NYCvRpXohCUyMA7@cluster0.fyb00md.mongodb.net/dev_dashboard';
 
 const corsOptions = {
   origin: 'https://mern-frontend-blue-xi.vercel.app',
