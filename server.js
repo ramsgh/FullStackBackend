@@ -13,7 +13,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_123';
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dev_dashboard';
 
 const corsOptions = {
-  origin: 'http://localhost:5173',
+  origin: 'https://mern-frontend-blue-xi.vercel.app',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
