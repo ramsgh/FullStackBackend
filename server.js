@@ -8,9 +8,10 @@ require('dotenv').config();
 const User = require('./models/User');
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_123';
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dev_dashboard';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://admin:secretpassword@localhost:27017/dev_dashboard?authSource=admin';
+
 
 const allowedOrigins = [
   'http://localhost:5173',
