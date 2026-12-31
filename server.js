@@ -13,16 +13,20 @@ const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_123';
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://admin:secretpassword@localhost:27017/dev_dashboard?authSource=admin';
 
 
+const normalizeOrigin = (origin) => origin?.trim().replace(/\/$/, '');
+
 const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'https://mern-frontend-blue-xi.vercel.app',
+  'https://mern-frontend-v4tz.vercel.app',
   process.env.CLIENT_URL,
   process.env.FRONTEND_URL
-].filter(Boolean);
+].map(normalizeOrigin).filter(Boolean);
 
 const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
       callback(null, true);
       return;
     }
